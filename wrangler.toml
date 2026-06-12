@@ -1,0 +1,43 @@
+# ============================================
+# 瑞幸咖啡 - Cloudflare Pages 配置
+# 备选部署方案，使用 Wrangler CLI
+# ============================================
+name = "luckin-coffee"
+compatibility_date = "2024-06-01"
+pages_build_output_dir = "out"
+
+# 自定义域名 (部署后配置)
+# 在 Cloudflare Dashboard → Pages → luckin-coffee → Custom domains
+
+# ======== 自动部署 (Git 集成) ========
+# 推荐在 Cloudflare Dashboard 中配置 Git 集成:
+# 1. Pages → Create project → Connect Git
+# 2. 选择仓库
+# 3. Build settings:
+#    - Framework: Next.js (Static HTML Export)
+#    - Build command: npx next build
+#    - Build output: out
+#    - Node.js version: 20.x
+
+# ======== 环境变量 ========
+# [env.production]
+# NEXT_PUBLIC_SITE_URL = "https://luckin-coffee.cn"
+# NEXT_PUBLIC_API_BASE = "https://api.luckin-coffee.cn"
+#
+# [env.preview]
+# NEXT_PUBLIC_SITE_URL = "https://preview.luckin-coffee.pages.dev"
+# NEXT_PUBLIC_API_BASE = "https://test-api.luckin-coffee.cn"
+
+# ======== 重定向规则 (Pages _redirects) ========
+# Cloudflare Pages 使用 _redirects 文件实现路由:
+# /_redirects 内容示例:
+#   /home    /    301
+#   /api/*   https://api.luckin-coffee.cn/:splat  200
+
+# ======== 自定义 Headers (_headers) ========
+# /_headers 内容示例:
+#   /*
+#     X-Frame-Options: SAMEORIGIN
+#     X-Content-Type-Options: nosniff
+#   /assets/*
+#     Cache-Control: public, max-age=31536000, immutable

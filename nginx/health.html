@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Health Check</title></head>
+<body style="font-family:monospace;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;">
+  <div style="text-align:center;">
+    <h1 style="color:#2ecc71;">🟢 OK</h1>
+    <p>瑞幸咖啡 - 服务正常</p>
+    <p id="time"></p>
+  </div>
+  <script>document.getElementById('time').textContent=new Date().toISOString()</script>
+</body>
+</html>

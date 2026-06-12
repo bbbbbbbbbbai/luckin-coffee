@@ -1,0 +1,41 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+out/
+.next/
+dist/
+build/
+
+# 环境变量（不要提交真实密钥）
+.env*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+.next/cache/
+
+# 测试
+coverage/
+.nyc_output/
+
+# Docker (已归档)
+docker-compose.override.yml
+
+# Vercel
+.vercel
+
+# Turborepo
+.turbo
